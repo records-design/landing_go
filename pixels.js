@@ -79,6 +79,7 @@ const TIKTOK_PIXEL_ID = ''; // TikTok: letras y números, ej. 'C1A2B3C4D5E6F7G8H
     if (a.closest('.sticky-cta') || a.classList.contains('sticky-cta')) return 'boton_fijo';
     if (a.closest('.lugar')) return 'teatro';
     if (a.closest('.footer')) return 'footer';
+    if (a.closest('.products')) return 'tienda';
     return 'otro';
   };
 
@@ -92,9 +93,10 @@ const TIKTOK_PIXEL_ID = ''; // TikTok: letras y números, ej. 'C1A2B3C4D5E6F7G8H
     } else if (a.matches('[data-presave]')) {
       // Pre-save / escuchar las canciones
       send({ name: 'PreSave', custom: true }, 'presave', 'ClickButton', params);
-    } else if (a.matches('.product')) {
-      // Producto de la tienda (cuando abra)
-      send({ name: 'ViewContent' }, 'select_item', 'ViewContent', { ...params, producto: a.textContent.trim().slice(0, 60) });
+    } else if (a.matches('[data-shop], .product')) {
+      // Fue a la tienda (Etiquecosas)
+      const extra = a.matches('.product') ? { producto: a.textContent.trim().slice(0, 60) } : {};
+      send({ name: 'ViewContent' }, 'select_item', 'ViewContent', { ...params, ...extra });
     } else if (a.matches('[data-instagram]') || a.href.includes('instagram.com')) {
       send({ name: 'Instagram', custom: true }, 'click_instagram', 'ClickButton', params);
     }

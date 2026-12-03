@@ -7,16 +7,17 @@ const INSTAGRAM_URL = 'https://www.instagram.com/goviveatumanera.ok/';
 const PRESAVE_URL = 'https://ffm.to/goysivolvemos';
 // Día en que salen las canciones: desde ahí el botón dice "Escuchalas ya".
 const RELEASE_DATE = new Date('2026-11-13T00:00:00-03:00');
+// Tienda oficial (Etiquecosas): todos los links de "Tienda" y merch llevan acá.
+const SHOP_URL = 'https://etiquecosas.com.ar/categorias/go!-vive-a-tu-manera';
 
 // Popup que aparece a los 5 s. Cada visita ve uno, y va rotando: la primera vez
 // se sortea (con estas proporciones), y si la persona vuelve le toca el siguiente.
 // Para sacar uno, ponerle 0. Para probar uno: ?popup=tickets | presave | merch
 const POPUP_DELAY = 5000;
-// La tienda todavía no está abierta: "Tienda" muestra un aviso de "Próximamente".
-// Cuando abra, poner true y vuelve a funcionar el link (y el popup de merch).
-const SHOP_OPEN = false;
+// Tienda abierta: "Tienda", "Ver la tienda" y los productos llevan a SHOP_URL.
+// Si hubiera que cerrarla, poner false y vuelve el aviso de "Próximamente".
+const SHOP_OPEN = true;
 // Entradas: nueva función del Dom 13, ya a la venta (las del sábado están agotadas).
-// Merch: mientras la tienda está cerrada, "Ver la tienda" abre el aviso de Próximamente.
 const POPUPS = { tickets: 40, presave: 35, merch: 25 };
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -33,10 +34,18 @@ document.querySelectorAll('[data-tickets]').forEach((a) => {
   a.rel = 'noopener';
 });
 
-// Links externos (pre-save y merch) se abren en otra pestaña
+// Tienda abierta: todos los links a la tienda van a Etiquecosas
+if (SHOP_OPEN && SHOP_URL) {
+  document.querySelectorAll('a[href="merch.html"], .product').forEach((a) => {
+    a.href = SHOP_URL;
+    a.dataset.shop = '';
+    a.removeAttribute('aria-current');
+  });
+}
+// Links externos (pre-save y tienda) se abren en otra pestaña
 const released = new Date() >= RELEASE_DATE;
 document.querySelectorAll('[data-presave]').forEach((a) => { if (PRESAVE_URL) a.href = PRESAVE_URL; });
-document.querySelectorAll('[data-presave], .product').forEach((a) => {
+document.querySelectorAll('[data-presave], [data-shop], .product').forEach((a) => {
   if (a.href.startsWith('http') && !a.href.startsWith(location.origin)) { a.target = '_blank'; a.rel = 'noopener'; }
 });
 // Ya salieron las canciones: cambian los textos (antes de guardar el español original)
