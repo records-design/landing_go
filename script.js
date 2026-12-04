@@ -188,10 +188,10 @@ const teamBtn = document.querySelector('[data-team]');
 if (teamSrc && teamBtn) {
   const groups = [];
   // el elenco no va en el popup; el resto se ordena por jerarquía (los que no tienen rol, al final)
-  const RANK = ['genDir', 'artDir', 'director', 'ceo', 'exec', 'cfo', 'coord', 'music', 'tech', 'prod',
+  const RANK = ['genDir', 'artDir', 'cfo', 'coord', 'mkt', 'logistics', 'director', 'ceo', 'exec', 'music', 'tech', 'prod',
     'choreo', 'vocal', 'set', 'light', 'lightProg', 'lightAsst', 'sound', 'soundAsst', 'visuals',
     'costume', 'cos1', 'cos2', 'cos3', 'makeup', 'mu1', 'mu2', 'stage', 'stageAsst', 'props', 'propsAsst',
-    'mkt', 'logistics', 'design', 'social', 'film', 'filmAsst', 'pa1', 'pa2', 'pa3', 'pa4', 'pa5', 'pa6',
+    'design', 'social', 'film', 'filmAsst', 'pa1', 'pa2', 'pa3', 'pa4', 'pa5', 'pa6',
     'guestF', 'guestM', 'keys', 'beruti', 'dance'].map((k) => 'credits.' + k);
   const rank = (li) => { const i = RANK.indexOf(li.querySelector('b')?.dataset.i18n); return i < 0 ? RANK.length : i; };
   [...teamSrc.querySelectorAll(':scope > li')].filter((li) => li.querySelector('b')?.dataset.i18n !== 'credits.cast')
@@ -229,7 +229,7 @@ if (teamSrc && teamBtn) {
     team.querySelector('.team__card').scrollTop = 0;
   });
 }
-// la tira arranca desde "Elenco" cada vez que aparece en pantalla
+// la tira arranca desde el principio cada vez que aparece en pantalla
 const credits = document.querySelector('.credits');
 if (credits && 'IntersectionObserver' in window) {
   new IntersectionObserver(([e]) => credits.classList.toggle('is-on', e.isIntersecting)).observe(credits);
