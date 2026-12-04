@@ -187,11 +187,15 @@ const teamSrc = document.querySelector('.credits__track');
 const teamBtn = document.querySelector('[data-team]');
 if (teamSrc && teamBtn) {
   const groups = [];
-  // el elenco no va en el popup; cuerpo de baile y producción musical van al final (no están en la planilla)
-  const lis = [...teamSrc.querySelectorAll(':scope > li')];
-  const key = (li) => li.querySelector('b')?.dataset.i18n;
-  const atEnd = ['credits.dance', 'credits.music'];
-  [...lis.filter((li) => key(li) !== 'credits.cast' && !atEnd.includes(key(li))), ...lis.filter((li) => atEnd.includes(key(li)))].forEach((li) => {
+  // el elenco no va en el popup; el resto se ordena por jerarquía (los que no tienen rol, al final)
+  const RANK = ['genDir', 'artDir', 'director', 'ceo', 'exec', 'cfo', 'coord', 'music', 'tech', 'prod',
+    'choreo', 'vocal', 'set', 'light', 'lightProg', 'lightAsst', 'sound', 'soundAsst', 'visuals',
+    'costume', 'cos1', 'cos2', 'cos3', 'makeup', 'mu1', 'mu2', 'stage', 'stageAsst', 'props', 'propsAsst',
+    'mkt', 'logistics', 'design', 'social', 'film', 'filmAsst', 'pa1', 'pa2', 'pa3', 'pa4', 'pa5', 'pa6',
+    'guestF', 'guestM', 'keys', 'beruti', 'dance'].map((k) => 'credits.' + k);
+  const rank = (li) => { const i = RANK.indexOf(li.querySelector('b')?.dataset.i18n); return i < 0 ? RANK.length : i; };
+  [...teamSrc.querySelectorAll(':scope > li')].filter((li) => li.querySelector('b')?.dataset.i18n !== 'credits.cast')
+    .sort((x, y) => rank(x) - rank(y)).forEach((li) => {
     const b = li.querySelector('b');
     const rest = li.cloneNode(true);
     rest.querySelector('b')?.remove();
