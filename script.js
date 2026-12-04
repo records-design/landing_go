@@ -119,8 +119,8 @@ const EN = {
   'footer.legal': 'GO! Vive a tu manera is a Netflix original series. © 2026 Onceloops Media.',
 };
 const BANDS = {
-  es: { 'band--a': ['¡Entradas disponibles!', '12 de diciembre', 'Teatro Gran Rex'], 'band--b': ['Vive a tu manera', '¿Y si volvemos?', 'GO!'] },
-  en: { 'band--a': ['Tickets available!', 'December 12', 'Gran Rex Theatre'], 'band--b': ['Live your way', 'What if we go back?', 'GO!'] },
+  es: { 'band--a': ['¡Entradas disponibles!', '13 de diciembre', 'Teatro Gran Rex'], 'band--b': ['Vive a tu manera', '¿Y si volvemos?', 'GO!'] },
+  en: { 'band--a': ['Tickets available!', 'December 13', 'Gran Rex Theatre'], 'band--b': ['Live your way', 'What if we go back?', 'GO!'] },
 };
 const TITLES = {
   es: document.title,
