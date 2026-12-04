@@ -187,7 +187,11 @@ const teamSrc = document.querySelector('.credits__track');
 const teamBtn = document.querySelector('[data-team]');
 if (teamSrc && teamBtn) {
   const groups = [];
-  teamSrc.querySelectorAll(':scope > li').forEach((li) => {
+  // el elenco no va en el popup; cuerpo de baile y producción musical van al final (no están en la planilla)
+  const lis = [...teamSrc.querySelectorAll(':scope > li')];
+  const key = (li) => li.querySelector('b')?.dataset.i18n;
+  const atEnd = ['credits.dance', 'credits.music'];
+  [...lis.filter((li) => key(li) !== 'credits.cast' && !atEnd.includes(key(li))), ...lis.filter((li) => atEnd.includes(key(li)))].forEach((li) => {
     const b = li.querySelector('b');
     const rest = li.cloneNode(true);
     rest.querySelector('b')?.remove();
