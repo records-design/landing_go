@@ -1071,3 +1071,35 @@ a.ticket:hover .ticket__buy { background: var(--white); }
   .hero__hand { position: static; margin-top: 16px; text-align: center; transform: rotate(-4deg); font-size: clamp(18px, 1.6vw, 24px); }
   .doodle--arrow { display: none; }
 }
+
+/* =========================================================
+   CANAL DE WHATSAPP · QR pegado + botón verde
+   ========================================================= */
+.canal { --bg: var(--mia); color: var(--white); padding: 90px 0 120px; }
+.canal__grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 60px; align-items: center; }
+.canal__kicker { font-size: clamp(24px, 2.4vw, 34px); color: var(--juanma); transform: rotate(-2deg); transform-origin: left; margin-bottom: 6px; }
+.canal__title { color: var(--white); font-size: clamp(80px, 8.5vw, 140px); }
+.canal__text { font-size: 21px; line-height: 1.5; max-width: 520px; margin: 18px 0 34px; opacity: .92; }
+.wa-btn {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 15px 30px 14px 22px; border-radius: 999px;
+  background: #25d366; color: var(--ink); text-decoration: none; white-space: nowrap;
+  font-family: var(--sub); font-weight: 700; font-size: 18px; line-height: 1; letter-spacing: .12em; text-transform: uppercase;
+  box-shadow: 0 8px 20px rgba(0,0,0,.25);
+  transition: background .2s ease, transform .2s ease;
+}
+.wa-btn:hover { background: #3ee07b; transform: scale(1.04); }
+.wa-btn svg { width: 28px; height: 28px; flex: none; fill: currentColor; }
+.canal__qr { justify-self: center; position: relative; width: min(330px, 100%); padding: 22px 22px 14px; background: var(--paper); color: var(--ink); box-shadow: 0 30px 60px rgba(0,0,0,.35); text-align: center; }
+.canal__qr img { display: block; width: 100%; height: auto; }
+.canal__qr figcaption { font-size: 24px; margin-top: 10px; }
+@media (min-width: 701px) and (max-width: 1199px) {
+  .canal__grid { grid-template-columns: 1fr 300px; gap: 40px; }
+}
+@media (max-width: 700px) {
+  .canal { padding: 70px 0 90px; }
+  .canal__grid { grid-template-columns: 1fr; gap: 0; text-align: center; }
+  .canal__kicker { transform-origin: center; }
+  .canal__text { font-size: 18px; margin-inline: auto; }
+  .canal__qr { display: none; } /* en el celu el QR no sirve: va el botón */
+}

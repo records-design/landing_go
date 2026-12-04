@@ -113,6 +113,7 @@ const EN = {
   'popup.p.out': 'Out now on every platform. Hit play!',
   'popup.m.kicker': 'Official merch', 'popup.m.text': 'T-shirts, hoodies and more from the show.', 'popup.m.cta': 'See the shop',
   'footer.ig': 'Follow us on Instagram',
+  'canal.kicker': 'Don’t miss a thing!', 'canal.title': 'Join the channel', 'canal.text': 'Rehearsals, behind the scenes, surprises and everything that happens before, during and after the show. Straight to your WhatsApp.', 'canal.cta': 'Follow the channel', 'canal.scan': 'Scan with your phone',
   'soon.kicker': 'Shop', 'soon.title': 'Coming soon!', 'soon.text': 'Very soon you’ll find all the official GO! Vive a tu manera merch here.', 'soon.ig': 'Follow us on Instagram',
   'footer.legal': 'GO! Vive a tu manera is a Netflix original series. © 2026 Onceloops Media.',
 };

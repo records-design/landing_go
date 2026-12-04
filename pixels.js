@@ -80,6 +80,7 @@ const TIKTOK_PIXEL_ID = ''; // TikTok: letras y números, ej. 'C1A2B3C4D5E6F7G8H
     if (a.closest('.lugar')) return 'teatro';
     if (a.closest('.footer')) return 'footer';
     if (a.closest('.products')) return 'tienda';
+    if (a.closest('.canal')) return 'canal';
     return 'otro';
   };
 
@@ -97,6 +98,9 @@ const TIKTOK_PIXEL_ID = ''; // TikTok: letras y números, ej. 'C1A2B3C4D5E6F7G8H
       // Fue a la tienda (Etiquecosas)
       const extra = a.matches('.product') ? { producto: a.textContent.trim().slice(0, 60) } : {};
       send({ name: 'ViewContent' }, 'select_item', 'ViewContent', { ...params, ...extra });
+    } else if (a.matches('[data-whatsapp]')) {
+      // Se sumó al canal de WhatsApp
+      send({ name: 'CanalWhatsApp', custom: true }, 'join_whatsapp', 'ClickButton', params);
     } else if (a.matches('[data-instagram]') || a.href.includes('instagram.com')) {
       send({ name: 'Instagram', custom: true }, 'click_instagram', 'ClickButton', params);
     }
