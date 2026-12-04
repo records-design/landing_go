@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Permanent+Marker&display=swap" rel="stylesheet">
   <link rel="preload" href="fonts/gillsans.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=101">
+  <link rel="stylesheet" href="style.css?v=102">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -244,6 +244,14 @@
             <svg class="doodle doodle--arrow" viewBox="0 0 120 70" aria-hidden="true"><path pathLength="1" d="M112 8 C 90 4, 70 20, 74 36 C 78 52, 58 62, 40 52 C 26 44, 20 40, 10 46 M 20 36 L 9 46 L 22 54"/></svg>
           </p>
         </div>
+        <!-- canal de WhatsApp: QR chiquito con flechita (en el celu, link directo) -->
+        <a class="hero__canal" data-whatsapp href="https://whatsapp.com/channel/0029VbE74wR65yDFL0B2bu0i" target="_blank" rel="noopener">
+          <span class="hero__canal-note hand"><span data-i18n="canal.hero">¡Sumate a nuestro canal de difusión!</span>
+            <svg class="doodle hero__canal-arrow" viewBox="0 0 90 50" aria-hidden="true"><path pathLength="1" d="M6 10 C 26 4, 50 8, 62 22 C 70 31, 74 36, 82 40 M 70 42 L 83 41 L 79 28"/></svg>
+          </span>
+          <img class="hero__canal-qr" src="img/qr-canal.svg" alt="Código QR del canal de WhatsApp" width="96" height="96">
+          <span class="hero__canal-wa" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg></span>
+        </a>
       </div>
     </section>
 
@@ -432,7 +440,7 @@
   <!-- CTA fija en mobile -->
   <a class="sticky-cta ticket-btn" data-tickets href="#"><span data-i18n="cta.main">Quiero mi entrada</span></a>
 
-  <!-- POPUP: aparece a los 5 s y va rotando entre entradas, canciones y merch -->
+  <!-- POPUP: aparece a los 5 s y va rotando entre entradas, canciones, merch y canal -->
   <dialog class="popup" aria-labelledby="popup-title">
     <button class="popup__close" type="button" aria-label="Cerrar" data-i18n-aria="aria.close">×</button>
     <div class="popup__card c-mia" data-variant="tickets">
@@ -464,9 +472,17 @@
       <p class="popup__text" data-i18n="popup.m.text">Remeras, buzos y más de la serie.</p>
       <a class="ticket-btn" href="merch.html" data-popup-close><span data-i18n="popup.m.cta">Ver la tienda</span></a>
     </div>
+    <div class="popup__card c-lupe" data-variant="canal">
+      <span class="tape" aria-hidden="true"></span>
+      <p class="popup__kicker" data-i18n="popup.c.kicker">Canal oficial de WhatsApp</p>
+      <h2 class="popup__title popup__title--hand" data-i18n="canal.title">Sumate al canal</h2>
+      <img class="popup__qr" src="img/qr-canal.svg" alt="Código QR del canal de WhatsApp" width="170" height="170">
+      <p class="popup__text" data-i18n="popup.c.text">Ensayos, detrás de escena y sorpresas antes, durante y después del show.</p>
+      <a class="wa-btn" data-whatsapp href="https://whatsapp.com/channel/0029VbE74wR65yDFL0B2bu0i" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg><span data-i18n="canal.cta">Seguir el canal</span></a>
+    </div>
   </dialog>
 
-  <script src="pixels.js?v=3"></script>
-  <script src="script.js?v=63"></script>
+  <script src="pixels.js?v=4"></script>
+  <script src="script.js?v=64"></script>
 </body>
 </html>

@@ -12,13 +12,13 @@ const SHOP_URL = 'https://etiquecosas.com.ar/categorias/go!-vive-a-tu-manera';
 
 // Popup que aparece a los 5 s. Cada visita ve uno, y va rotando: la primera vez
 // se sortea (con estas proporciones), y si la persona vuelve le toca el siguiente.
-// Para sacar uno, ponerle 0. Para probar uno: ?popup=tickets | presave | merch
+// Para sacar uno, ponerle 0. Para probar uno: ?popup=tickets | presave | merch | canal
 const POPUP_DELAY = 5000;
 // Tienda abierta: "Tienda", "Ver la tienda" y los productos llevan a SHOP_URL.
 // Si hubiera que cerrarla, poner false y vuelve el aviso de "Próximamente".
 const SHOP_OPEN = true;
 // Entradas: nueva función del Dom 13, ya a la venta (las del sábado están agotadas).
-const POPUPS = { tickets: 40, presave: 35, merch: 25 };
+const POPUPS = { tickets: 35, presave: 20, merch: 20, canal: 25 };
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const STAR = '<svg aria-hidden="true"><use href="#star"/></svg>';
@@ -113,7 +113,7 @@ const EN = {
   'popup.p.out': 'Out now on every platform. Hit play!',
   'popup.m.kicker': 'Official merch', 'popup.m.text': 'T-shirts, hoodies and more from the show.', 'popup.m.cta': 'See the shop',
   'footer.ig': 'Follow us on Instagram',
-  'canal.kicker': 'Don’t miss a thing!', 'canal.title': 'Join the channel', 'canal.text': 'Rehearsals, behind the scenes, surprises and everything that happens before, during and after the show. Straight to your WhatsApp.', 'canal.cta': 'Follow the channel', 'canal.scan': 'Scan with your phone',
+  'canal.kicker': 'Don’t miss a thing!', 'canal.title': 'Join the channel', 'canal.text': 'Rehearsals, behind the scenes, surprises and everything that happens before, during and after the show. Straight to your WhatsApp.', 'canal.cta': 'Follow the channel', 'canal.scan': 'Scan with your phone', 'canal.hero': 'Join our WhatsApp channel!', 'popup.c.kicker': 'Official WhatsApp channel', 'popup.c.text': 'Rehearsals, behind the scenes and surprises before, during and after the show.',
   'soon.kicker': 'Shop', 'soon.title': 'Coming soon!', 'soon.text': 'Very soon you’ll find all the official GO! Vive a tu manera merch here.', 'soon.ig': 'Follow us on Instagram',
   'footer.legal': 'GO! Vive a tu manera is a Netflix original series. © 2026 Onceloops Media.',
 };
@@ -424,7 +424,7 @@ if (popup && typeof popup.showModal === 'function') {
     popup.addEventListener('click', (e) => { if (e.target === popup) close(); }); // tocar afuera
     // si la persona ya está comprando o abrió otra cosa, no la interrumpimos
     let busy = false;
-    document.querySelectorAll('[data-tickets], [data-presave], .product').forEach((a) => {
+    document.querySelectorAll('[data-tickets], [data-presave], [data-whatsapp], .product').forEach((a) => {
       if (!popup.contains(a)) a.addEventListener('click', () => { busy = true; });
     });
     loaded.then(() => setTimeout(() => {

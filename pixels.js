@@ -75,6 +75,7 @@ const TIKTOK_PIXEL_ID = ''; // TikTok: letras y números, ej. 'C1A2B3C4D5E6F7G8H
     if (a.closest('.popup')) return 'popup';
     if (a.closest('.nav')) return 'nav';
     if (a.closest('.ticket')) return 'ticket';
+    if (a.closest('.hero__canal')) return 'hero_qr';
     if (a.closest('.hero')) return 'hero';
     if (a.closest('.sticky-cta') || a.classList.contains('sticky-cta')) return 'boton_fijo';
     if (a.closest('.lugar')) return 'teatro';

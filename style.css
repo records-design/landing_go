@@ -1103,3 +1103,30 @@ a.ticket:hover .ticket__buy { background: var(--white); }
   .canal__text { font-size: 18px; margin-inline: auto; }
   .canal__qr { display: none; } /* en el celu el QR no sirve: va el botón */
 }
+
+/* canal en el hero: nota a mano + flechita + QR chiquito */
+.hero__canal { display: inline-flex; align-items: center; gap: 4px; margin-top: 26px; color: var(--white); text-decoration: none; transform: rotate(-2deg); }
+.is-ready .hero__canal { animation: fade-up .6s ease both 2.4s; }
+.hero__canal-note { position: relative; max-width: 170px; font-size: 20px; line-height: 1.1; text-align: right; text-shadow: 0 2px 10px rgba(0,0,0,.3); }
+.hero__canal-arrow { position: static; display: block; width: 70px; margin: 2px 0 0 auto; }
+.is-ready .hero__canal-arrow path { animation: draw 1s cubic-bezier(.6, 0, .3, 1) forwards 2.8s; }
+.hero__canal-qr { width: 96px; height: 96px; padding: 6px; background: #fff; box-shadow: 0 10px 22px rgba(0,0,0,.3); transform: rotate(4deg); transition: transform .3s var(--bounce); }
+.hero__canal:hover .hero__canal-qr { transform: rotate(0) scale(1.08); }
+.hero__canal-wa { display: none; }
+/* popup del canal */
+.popup__qr { width: 170px; height: 170px; padding: 8px; background: #fff; margin: 4px 0 14px; box-shadow: 0 6px 16px rgba(0,0,0,.15); }
+.popup__card .wa-btn { margin-top: 4px; }
+@media (min-width: 701px) and (orientation: landscape) {
+  .hero__canal { margin-top: 14px; }
+  .hero__canal-note { font-size: clamp(16px, 1.3vw, 20px); }
+  .hero__canal-qr { width: clamp(72px, 6vw, 96px); height: auto; }
+}
+@media (max-width: 700px) {
+  /* en el celu el QR no sirve: queda la nota con el ícono de WhatsApp */
+  .hero__canal { margin-top: 14px; gap: 8px; transform: rotate(-2deg); }
+  .hero__canal-note { max-width: none; font-size: 16px; text-align: left; }
+  .hero__canal-arrow, .hero__canal-qr { display: none; }
+  .hero__canal-wa { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #25d366; color: var(--ink); flex: none; }
+  .hero__canal-wa svg { width: 22px; height: 22px; fill: currentColor; }
+  .popup__qr { display: none; }
+}
