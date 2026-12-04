@@ -774,7 +774,8 @@ a.ticket:hover .ticket__buy { background: var(--white); }
 .record--mini { --s: 150px; margin: 4px 0 20px; translate: 3% 0; } /* tapa + disco centrados en la tarjeta */
 .record--mini .record__disc { transform: translateX(34%); }
 .popup__merch { display: flex; gap: 10px; margin-bottom: 18px; }
-.popup__merch img { width: 100px; aspect-ratio: 1; object-fit: cover; box-shadow: 0 6px 14px rgba(0,0,0,.15); }
+.popup__merch img { width: 104px; aspect-ratio: 1; object-fit: cover; padding: 5px; background: #fff; box-shadow: 0 6px 14px rgba(0,0,0,.18); }
+.popup__merch img:nth-child(2) { transform: translateY(-6px) scale(1.06); position: relative; z-index: 1; }
 .popup__merch img:nth-child(1) { transform: rotate(-4deg); }
 .popup__merch img:nth-child(3) { transform: rotate(4deg); }
 
