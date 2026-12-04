@@ -1140,11 +1140,13 @@ a.ticket:hover .ticket__buy { background: var(--white); }
   color: var(--lupe); font-size: 14px; letter-spacing: .03em;
 }
 .credits__inner {
-  display: flex; overflow: hidden;
+  display: flex; overflow: hidden; padding-left: 9%; /* "Elenco" arranca fuera del esfumado */
   -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
           mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }
-.credits__track { flex: none; display: flex; gap: 44px; padding-right: 44px; list-style: none; margin: 0; white-space: nowrap; animation: credits 110s linear infinite; }
+.credits__track { flex: none; display: flex; gap: 44px; padding-right: 44px; list-style: none; margin: 0; white-space: nowrap; }
+/* arranca desde el principio cada vez que la tira entra en pantalla (lo maneja script.js) */
+.credits.is-on .credits__track { animation: credits 110s linear infinite; }
 .credits:hover .credits__track { animation-play-state: paused; }
 .credits b { font-weight: 700; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); margin-right: 8px; }
 .credits i { font-style: normal; opacity: .65; }
@@ -1152,8 +1154,8 @@ a.ticket:hover .ticket__buy { background: var(--white); }
 .credits + .footer { z-index: 2; }
 /* sin animaciones: la lista queda quieta, en varias líneas */
 @media (prefers-reduced-motion: reduce) {
-  .credits__inner { -webkit-mask-image: none; mask-image: none; }
-  .credits__track { animation: none; flex-wrap: wrap; justify-content: center; white-space: normal; gap: 8px 28px; padding: 0 var(--gutter); }
+  .credits__inner { -webkit-mask-image: none; mask-image: none; padding-left: 0; }
+  .credits .credits__track, .credits.is-on .credits__track { animation: none; flex-wrap: wrap; justify-content: center; white-space: normal; gap: 8px 28px; padding: 0 var(--gutter); }
   .credits__track + .credits__track { display: none; }
 }
 @media (max-width: 700px) {

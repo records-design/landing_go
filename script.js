@@ -133,6 +133,11 @@ document.querySelectorAll('.credits__track').forEach((track) => {
   copy.setAttribute('aria-hidden', 'true');
   track.after(copy);
 });
+// la tira arranca desde "Elenco" cada vez que aparece en pantalla
+const credits = document.querySelector('.credits');
+if (credits && 'IntersectionObserver' in window) {
+  new IntersectionObserver(([e]) => credits.classList.toggle('is-on', e.isIntersecting)).observe(credits);
+} else if (credits) credits.classList.add('is-on');
 
 // Guardamos el español original de cada elemento antes de tocar nada
 const original = new Map();
