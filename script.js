@@ -113,7 +113,7 @@ const EN = {
   'popup.p.out': 'Out now on every platform. Hit play!',
   'popup.m.kicker': 'Official merch', 'popup.m.text': 'Bottles, pencil cases, toiletry bags and more.', 'popup.m.cta': 'See the shop',
   'footer.ig': 'Follow us on Instagram',
-  'aria.credits': 'Credits', 'credits.cast': 'Cast', 'credits.dance': 'Dancers', 'credits.music': 'Music production',
+  'aria.credits': 'Credits', 'team.btn': 'Meet the team behind the show', 'team.kicker': 'Credits', 'team.title': 'The team behind the show', 'credits.cast': 'Cast', 'credits.dance': 'Dancers', 'credits.music': 'Music production',
   'credits.genDir': 'General direction',
   'credits.artDir': 'Art direction',
   'credits.cfo': 'CFO 11 Loops',
@@ -182,6 +182,45 @@ document.querySelectorAll('.credits__track').forEach((track) => {
 const setCreditsSpeed = () => document.querySelectorAll('.credits__track').forEach((t) => { t.style.animationDuration = Math.round(t.offsetWidth / 50) + 's'; });
 setCreditsSpeed();
 addEventListener('resize', setCreditsSpeed);
+// Popup "Conocé al equipo": se arma solo con la misma lista de la tira de créditos
+const teamSrc = document.querySelector('.credits__track');
+const teamBtn = document.querySelector('[data-team]');
+if (teamSrc && teamBtn) {
+  const groups = [];
+  teamSrc.querySelectorAll(':scope > li').forEach((li) => {
+    const b = li.querySelector('b');
+    const rest = li.cloneNode(true);
+    rest.querySelector('b')?.remove();
+    const names = rest.innerHTML.trim().split(' · ');
+    const last = groups[groups.length - 1];
+    // si el rol se repite seguido (ej. Beruti), se junta en un solo grupo
+    if (last && (last.b ? last.b.outerHTML : '') === (b ? b.outerHTML : '')) last.names.push(...names);
+    else groups.push({ b, names });
+  });
+  const team = document.createElement('dialog');
+  team.className = 'popup team';
+  team.setAttribute('aria-labelledby', 'team-title');
+  team.innerHTML = `
+    <button class="popup__close" type="button" aria-label="Cerrar" data-i18n-aria="aria.close">×</button>
+    <div class="popup__card c-lupe team__card">
+      <p class="popup__kicker" data-i18n="team.kicker">Créditos</p>
+      <h2 class="popup__title popup__title--hand" id="team-title" data-i18n="team.title">El equipo detrás del show</h2>
+      <div class="team__list">${groups.map((g) => `
+        <section class="team__group${g.names.length > 6 ? ' is-big' : ''}">
+          ${g.b ? `<h3>${g.b.outerHTML}</h3>` : ''}
+          <ul>${g.names.map((n) => `<li>${n}</li>`).join('')}</ul>
+        </section>`).join('')}
+      </div>
+    </div>`;
+  document.body.append(team);
+  const closeTeam = () => team.close();
+  team.querySelector('.popup__close').addEventListener('click', closeTeam);
+  team.addEventListener('click', (e) => { if (e.target === team) closeTeam(); });
+  teamBtn.addEventListener('click', () => {
+    if (typeof team.showModal === 'function') team.showModal(); else team.setAttribute('open', '');
+    team.querySelector('.team__card').scrollTop = 0;
+  });
+}
 // la tira arranca desde "Elenco" cada vez que aparece en pantalla
 const credits = document.querySelector('.credits');
 if (credits && 'IntersectionObserver' in window) {
@@ -450,7 +489,7 @@ if (wave) {
 }
 
 // Popup rotativo: una vez por visita, a los 5 s de terminar la carga
-const popup = document.querySelector('.popup:not(.soon)');
+const popup = document.querySelector('.popup:not(.soon):not(.team)');
 if (popup && typeof popup.showModal === 'function') {
   const params = new URLSearchParams(location.search);
   const forced = params.get('popup');
