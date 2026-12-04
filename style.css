@@ -1131,3 +1131,26 @@ a.ticket:hover .ticket__buy { background: var(--white); }
   .hero__canal-wa svg { width: 22px; height: 22px; fill: currentColor; }
   .popup__qr { display: none; }
 }
+
+/* créditos del footer: una línea que corre despacito, con los bordes esfumados */
+.credits {
+  display: flex; width: 100%; max-width: 1100px; margin-top: -16px; overflow: hidden;
+  font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.38);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+.credits__track { flex: none; display: flex; gap: 44px; padding-right: 44px; list-style: none; margin: 0; white-space: nowrap; animation: credits 180s linear infinite; }
+.credits:hover .credits__track { animation-play-state: paused; }
+.credits b { font-weight: 400; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: rgba(232,196,45,.6); margin-right: 8px; }
+.credits i { font-style: normal; opacity: .7; }
+@keyframes credits { to { transform: translateX(-100%); } }
+/* sin animaciones: la lista queda quieta, en varias líneas */
+@media (prefers-reduced-motion: reduce) {
+  .credits { -webkit-mask-image: none; mask-image: none; }
+  .credits__track { animation: none; flex-wrap: wrap; justify-content: center; white-space: normal; gap: 8px 28px; padding: 0; }
+  .credits__track + .credits__track { display: none; }
+}
+@media (max-width: 700px) {
+  .credits { font-size: 12px; margin-top: -20px; }
+  .credits__track { gap: 32px; padding-right: 32px; }
+}

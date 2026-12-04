@@ -113,6 +113,7 @@ const EN = {
   'popup.p.out': 'Out now on every platform. Hit play!',
   'popup.m.kicker': 'Official merch', 'popup.m.text': 'Bottles, pencil cases, toiletry bags and more.', 'popup.m.cta': 'See the shop',
   'footer.ig': 'Follow us on Instagram',
+  'aria.credits': 'Credits', 'credits.cast': 'Cast', 'credits.dance': 'Dancers', 'credits.guests': 'Guest artists', 'credits.genDir': 'General direction', 'credits.dir': 'Direction', 'credits.exec': 'Executive production', 'credits.music': 'Music production', 'credits.design': 'Graphic design', 'credits.team': 'Team',
   'canal.kicker': 'Don’t miss a thing!', 'canal.title': 'Join the channel', 'canal.text': 'Rehearsals, behind the scenes, surprises and everything that happens before, during and after the show. Straight to your WhatsApp.', 'canal.cta': 'Follow the channel', 'canal.scan': 'Scan with your phone', 'canal.hero': 'Join our WhatsApp channel!', 'popup.c.kicker': 'Official WhatsApp channel', 'popup.c.text': 'Rehearsals, behind the scenes and surprises before, during and after the show.',
   'soon.kicker': 'Shop', 'soon.title': 'Coming soon!', 'soon.text': 'Very soon you’ll find all the official GO! Vive a tu manera merch here.', 'soon.ig': 'Follow us on Instagram',
   'footer.legal': 'GO! Vive a tu manera is a Netflix original series. © 2026 Onceloops Media.',
@@ -125,6 +126,13 @@ const TITLES = {
   es: document.title,
   en: { 'page-merch': 'Merch · GO! Live Your Way', 'page-lanzamientos': 'Music · GO! Live Your Way', 'page-como-llegar': 'Getting there · GO! Live Your Way' }[document.body.classList[1]] || 'GO! Live Your Way · What if we go back? · Gran Rex Theatre',
 };
+
+// Créditos del footer: se duplica la lista para que corra sin cortes
+document.querySelectorAll('.credits__track').forEach((track) => {
+  const copy = track.cloneNode(true);
+  copy.setAttribute('aria-hidden', 'true');
+  track.after(copy);
+});
 
 // Guardamos el español original de cada elemento antes de tocar nada
 const original = new Map();
