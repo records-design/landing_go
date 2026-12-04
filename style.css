@@ -1189,9 +1189,10 @@ a.ticket:hover .ticket__buy { background: var(--white); }
 .team__group i { font-style: normal; opacity: .65; }
 .team__group:not(:has(h3)) ul { padding-top: 4px; }
 @media (max-width: 700px) {
-  .footer__team { font-size: 13px; padding: 11px 18px; }
+  .footer__team { font-size: 12px; letter-spacing: .06em; padding: 11px 16px; white-space: nowrap; gap: 8px; }
   .team__card { padding: 30px 22px 30px; max-height: calc(100dvh - 60px); }
   .team__list { columns: 2 130px; column-gap: 20px; }
   .team__group ul { font-size: 14px; }
   .team__card .popup__title--hand { font-size: 34px; }
 }
+@media (max-width: 360px) { .footer__team { font-size: 10.5px; letter-spacing: .04em; padding: 10px 14px; } }
