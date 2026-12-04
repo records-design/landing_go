@@ -1132,25 +1132,31 @@ a.ticket:hover .ticket__buy { background: var(--white); }
   .popup__qr { display: none; }
 }
 
-/* créditos del footer: una línea que corre despacito, con los bordes esfumados */
+/* créditos: tira de papel beige (como los tickets) entre la última sección y el
+   footer, con letras fucsia corriendo. El footer se "pega" encima con su borde rasgado. */
 .credits {
-  display: flex; width: 100%; max-width: 1100px; margin-top: -16px; overflow: hidden;
-  font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.38);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-          mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  --bg: var(--paper); z-index: 1;
+  padding: 16px 0 38px; /* abajo: lugar para el borde rasgado del footer */
+  color: var(--lupe); font-size: 14px; letter-spacing: .03em;
 }
-.credits__track { flex: none; display: flex; gap: 44px; padding-right: 44px; list-style: none; margin: 0; white-space: nowrap; animation: credits 180s linear infinite; }
+.credits__inner {
+  display: flex; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.credits__track { flex: none; display: flex; gap: 44px; padding-right: 44px; list-style: none; margin: 0; white-space: nowrap; animation: credits 110s linear infinite; }
 .credits:hover .credits__track { animation-play-state: paused; }
-.credits b { font-weight: 400; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: rgba(232,196,45,.6); margin-right: 8px; }
-.credits i { font-style: normal; opacity: .7; }
+.credits b { font-weight: 700; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); margin-right: 8px; }
+.credits i { font-style: normal; opacity: .65; }
 @keyframes credits { to { transform: translateX(-100%); } }
+.credits + .footer { z-index: 2; }
 /* sin animaciones: la lista queda quieta, en varias líneas */
 @media (prefers-reduced-motion: reduce) {
-  .credits { -webkit-mask-image: none; mask-image: none; }
-  .credits__track { animation: none; flex-wrap: wrap; justify-content: center; white-space: normal; gap: 8px 28px; padding: 0; }
+  .credits__inner { -webkit-mask-image: none; mask-image: none; }
+  .credits__track { animation: none; flex-wrap: wrap; justify-content: center; white-space: normal; gap: 8px 28px; padding: 0 var(--gutter); }
   .credits__track + .credits__track { display: none; }
 }
 @media (max-width: 700px) {
-  .credits { font-size: 12px; margin-top: -20px; }
+  .credits { font-size: 13px; padding: 13px 0 34px; }
   .credits__track { gap: 32px; padding-right: 32px; }
 }
