@@ -113,7 +113,7 @@ const EN = {
   'popup.p.out': 'Out now on every platform. Hit play!',
   'popup.m.kicker': 'Official merch', 'popup.m.text': 'Bottles, pencil cases, toiletry bags and more.', 'popup.m.cta': 'See the shop',
   'footer.ig': 'Follow us on Instagram',
-  'aria.credits': 'Credits', 'credits.cast': 'Cast',
+  'aria.credits': 'Credits', 'credits.cast': 'Cast', 'credits.dance': 'Dancers', 'credits.music': 'Music production',
   'credits.genDir': 'General direction',
   'credits.artDir': 'Art direction',
   'credits.cfo': 'CFO 11 Loops',
