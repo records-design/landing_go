@@ -113,7 +113,7 @@ const EN = {
   'popup.p.out': 'Out now on every platform. Hit play!',
   'popup.m.kicker': 'Official merch', 'popup.m.text': 'Bottles, pencil cases, toiletry bags and more.', 'popup.m.cta': 'See the shop',
   'footer.ig': 'Follow us on Instagram',
-  'aria.credits': 'Credits', 'team.btn': 'Meet the team behind the show', 'team.kicker': 'Credits', 'team.title': 'The team behind the show', 'credits.cast': 'Cast', 'credits.dance': 'Dancers', 'credits.music': 'Music production',
+  'aria.credits': 'Credits', 'team.btn': 'Meet the team behind the show', 'team.title': 'Credits', 'credits.cast': 'Cast', 'credits.dance': 'Dancers', 'credits.music': 'Music production',
   'credits.genDir': 'General direction',
   'credits.artDir': 'Art direction',
   'credits.cfo': 'CFO Onceloops',
@@ -211,8 +211,7 @@ if (teamSrc && teamBtn) {
   team.innerHTML = `
     <button class="popup__close" type="button" aria-label="Cerrar" data-i18n-aria="aria.close">×</button>
     <div class="popup__card c-lupe team__card">
-      <p class="popup__kicker" data-i18n="team.kicker">Créditos</p>
-      <h2 class="popup__title popup__title--hand" id="team-title" data-i18n="team.title">El equipo detrás del show</h2>
+      <h2 class="popup__title popup__title--hand" id="team-title" data-i18n="team.title">Créditos</h2>
       <div class="team__list">${groups.map((g) => `
         <section class="team__group${g.names.length > 6 ? ' is-big' : ''}">
           ${g.b ? `<h3>${g.b.outerHTML}</h3>` : ''}
